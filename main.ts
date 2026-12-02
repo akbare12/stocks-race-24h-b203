@@ -150,7 +150,9 @@ await runBars({
           }
         } else if (bar >= EXIT_BAR && leg === 'held') {
           // SPYX sell takes the full held qty, pacer units included.
-          if (sell(symbol, heldQty(state, symbol), symbol === 'QQQX' ? 'sq' : 'ss')) {
+          const qty = heldQty(state, symbol);
+          if (qty <= 0n) sleeveState.set(symbol, 'done');
+          else if (sell(symbol, qty, symbol === 'QQQX' ? 'sq' : 'ss')) {
             sleeveState.set(symbol, 'sellPending');
           }
         }
